@@ -28,6 +28,8 @@ pipeline {
                         unzip -q awscliv2.zip
                         sudo ./aws/install --update
                         aws --version
+						aws sts get-caller-identity
+
                     '''
                 }
             }
@@ -39,6 +41,17 @@ pipeline {
             }
         }
 		
+        stage('Build') {
+            steps {
+                script {
+                    sh '''
+                        echo "Building Java application..."
+                        mvn clean -B -Denforcer.skip=true package
+                    '''
+                }
+            }
+        }
+
 		stage('SonarQube Analysis') {
             steps {
                 withSonarQubeEnv('sonarqube') {
@@ -50,20 +63,7 @@ pipeline {
                     '''
                 }
             }
-        }
-
-        stage('Build') {
-            steps {
-                script {
-                    sh '''
-                        echo "Building Java application..."
-                        mvn clean -B -Denforcer.skip=true package
-                    '''
-                }
-            }
-        }
-        
-	
+        }	
 
         stage('Login to AWS ECR') {
             steps {
