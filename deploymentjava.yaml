@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
         - name: java-app
-          image: public.ecr.aws/u9z1m7h5/jenkinsecr:latest
+          image: public.ecr.aws/u9z1m7h5/my-project-1:latest
           ports:
             - containerPort: 8080
