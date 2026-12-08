@@ -87,7 +87,14 @@ pipeline {
             }
         }
         
-        
+        stage('Trivy Scan') {
+            steps {
+                sh '''
+                    echo "Scanning image with Trivy..."
+                    trivy image --severity HIGH,CRITICAL --exit-code 0 ${IMAGE_URI}
+                '''
+            }
+        }
 
         stage('Push Docker Image to ECR') {
             steps {
